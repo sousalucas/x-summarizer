@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import TwitterApi, { type TwitterApiReadOnly } from "twitter-api-v2";
-import { parseThreadUrl, MAX_THREAD_TWEETS } from "@x-storyteller/shared";
-import type { Tweet, ThreadUser } from "@x-storyteller/shared";
+import { parseThreadUrl, MAX_THREAD_TWEETS } from "@x-summarizer/shared";
+import type { Tweet, ThreadUser } from "@x-summarizer/shared";
 
 export interface RawThreadData {
   conversationId: string;

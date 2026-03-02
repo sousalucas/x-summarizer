@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import PQueue from "p-queue";
 import { parseBuffer } from "music-metadata";
-import type { Tweet, ThreadUser, AudioSegment } from "@x-storyteller/shared";
+import type { Tweet, ThreadUser, AudioSegment } from "@x-summarizer/shared";
 import { ElevenLabsService } from "./elevenlabs.service";
 import { AudioCacheService } from "./audio-cache.service";
 

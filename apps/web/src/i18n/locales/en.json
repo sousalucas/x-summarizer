@@ -1,0 +1,131 @@
+{
+  "app": {
+    "title": "X Summarizer"
+  },
+  "nav": {
+    "signIn": "Sign In",
+    "library": "Library",
+    "pricing": "Pricing",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "signOut": "Sign Out"
+  },
+  "landing": {
+    "hero": "Turn X threads into focused summaries",
+    "subtitle": "Text and audio summaries of any X/Twitter thread in seconds",
+    "cta": "Try it free",
+    "ctaSignUp": "Get started",
+    "features": {
+      "text": {
+        "title": "Text Summaries",
+        "description": "Get the key points from any thread, distilled into a clear narrative"
+      },
+      "audio": {
+        "title": "Audio Summaries",
+        "description": "Listen to thread summaries on the go with natural-sounding voices"
+      },
+      "library": {
+        "title": "Thread Library",
+        "description": "Browse and search a growing collection of summarized threads"
+      }
+    }
+  },
+  "login": {
+    "title": "Sign in to X Summarizer",
+    "subtitle": "Sign in to start summarizing threads",
+    "emailPlaceholder": "Enter your email",
+    "sendMagicLink": "Send Magic Link",
+    "or": "or",
+    "signInWithX": "Sign in with X",
+    "signInWithGoogle": "Sign in with Google",
+    "checkEmail": "Check your email",
+    "magicLinkSent": "We sent a sign-in link to {{email}}",
+    "useDifferentEmail": "Use a different email",
+    "failedMagicLink": "Failed to send magic link",
+    "failedOAuth": "Failed to sign in with {{provider}}"
+  },
+  "summarize": {
+    "title": "Summarize a Thread",
+    "urlLabel": "Paste an X thread URL",
+    "urlPlaceholder": "https://x.com/user/status/...",
+    "paste": "Paste",
+    "enterUrl": "Please enter a URL",
+    "invalidUrl": "Please enter a valid X/Twitter thread URL",
+    "textTab": "Text Summary",
+    "audioTab": "Audio Summary",
+    "submit": "Summarize",
+    "generating": "Generating summary...",
+    "share": "Share",
+    "listen": "Listen to Summary",
+    "limitReachedTitle": "Free limit reached",
+    "limitReachedMessage": "You've used all your free summaries this month. Upgrade to keep summarizing threads!",
+    "noCreditsTitle": "No credits remaining",
+    "noCreditsMessage": "Purchase more credits to continue summarizing threads.",
+    "viewPricing": "View Pricing"
+  },
+  "library": {
+    "title": "Thread Library",
+    "search": "Search summaries...",
+    "empty": "No summaries found",
+    "categories": "Categories",
+    "allCategories": "All"
+  },
+  "pricing": {
+    "title": "Simple pricing",
+    "subtitle": "Start for free, upgrade when you need more",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "period": "forever",
+      "features": [
+        "3 text summaries per month",
+        "1 audio summary per month",
+        "Browse the thread library",
+        "Listen to cached summaries"
+      ]
+    },
+    "full": {
+      "name": "Full",
+      "price": "$9.99",
+      "period": "per month",
+      "features": [
+        "Unlimited text summaries",
+        "20 audio summaries per month",
+        "Browse the thread library",
+        "Listen to cached summaries"
+      ]
+    },
+    "annual": "$89.99/year (save 25%)",
+    "subscribe": "Subscribe",
+    "currentPlan": "Current plan"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "usage": "Usage",
+    "threadsUsed": "{{used}} of {{total}} text summaries used",
+    "audioUsed": "{{used}} of {{total}} audio summaries used",
+    "unlimited": "Unlimited",
+    "recentSummaries": "Recent Summaries",
+    "empty": "No summaries yet. Start by summarizing a thread!",
+    "summarize": "Summarize a Thread"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "subscription": "Subscription",
+    "manageSubscription": "Manage Subscription",
+    "signOut": "Sign Out",
+    "language": "Language"
+  },
+  "language": {
+    "title": "Language",
+    "en": "English",
+    "pt": "Português"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "back": "Back"
+  }
+}

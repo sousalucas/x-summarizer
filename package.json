@@ -1,5 +1,5 @@
 {
-  "name": "x-storyteller",
+  "name": "x-summarizer",
   "private": true,
   "workspaces": [
     "packages/*",
@@ -8,6 +8,7 @@
   "scripts": {
     "api": "npm run build:shared && npm run dev --workspace=apps/api",
     "mobile": "npm run start --workspace=apps/mobile",
+    "web": "npm run build:shared && npm run dev --workspace=apps/web",
     "build:shared": "npm run build --workspace=packages/shared"
   }
 }

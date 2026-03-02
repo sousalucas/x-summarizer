@@ -1,0 +1,131 @@
+{
+  "app": {
+    "title": "X Summarizer"
+  },
+  "nav": {
+    "signIn": "Entrar",
+    "library": "Biblioteca",
+    "pricing": "Preços",
+    "dashboard": "Painel",
+    "settings": "Configurações",
+    "signOut": "Sair"
+  },
+  "landing": {
+    "hero": "Transforme threads do X em resumos focados",
+    "subtitle": "Resumos em texto e áudio de qualquer thread do X/Twitter em segundos",
+    "cta": "Experimente grátis",
+    "ctaSignUp": "Comece agora",
+    "features": {
+      "text": {
+        "title": "Resumos em Texto",
+        "description": "Obtenha os pontos principais de qualquer thread, destilados em uma narrativa clara"
+      },
+      "audio": {
+        "title": "Resumos em Áudio",
+        "description": "Ouça resumos de threads em qualquer lugar com vozes naturais"
+      },
+      "library": {
+        "title": "Biblioteca de Threads",
+        "description": "Navegue e pesquise uma coleção crescente de threads resumidas"
+      }
+    }
+  },
+  "login": {
+    "title": "Entrar no X Summarizer",
+    "subtitle": "Entre para começar a resumir threads",
+    "emailPlaceholder": "Digite seu email",
+    "sendMagicLink": "Enviar Link Mágico",
+    "or": "ou",
+    "signInWithX": "Entrar com X",
+    "signInWithGoogle": "Entrar com Google",
+    "checkEmail": "Verifique seu email",
+    "magicLinkSent": "Enviamos um link de acesso para {{email}}",
+    "useDifferentEmail": "Usar outro email",
+    "failedMagicLink": "Falha ao enviar link mágico",
+    "failedOAuth": "Falha ao entrar com {{provider}}"
+  },
+  "summarize": {
+    "title": "Resumir uma Thread",
+    "urlLabel": "Cole a URL de uma thread do X",
+    "urlPlaceholder": "https://x.com/user/status/...",
+    "paste": "Colar",
+    "enterUrl": "Por favor, insira uma URL",
+    "invalidUrl": "Por favor, insira uma URL válida de thread do X/Twitter",
+    "textTab": "Resumo em Texto",
+    "audioTab": "Resumo em Áudio",
+    "submit": "Resumir",
+    "generating": "Gerando resumo...",
+    "share": "Compartilhar",
+    "listen": "Ouvir Resumo",
+    "limitReachedTitle": "Limite gratuito atingido",
+    "limitReachedMessage": "Você usou todos os resumos gratuitos deste mês. Faça upgrade para continuar resumindo threads!",
+    "noCreditsTitle": "Sem créditos restantes",
+    "noCreditsMessage": "Compre mais créditos para continuar resumindo threads.",
+    "viewPricing": "Ver Preços"
+  },
+  "library": {
+    "title": "Biblioteca de Threads",
+    "search": "Pesquisar resumos...",
+    "empty": "Nenhum resumo encontrado",
+    "categories": "Categorias",
+    "allCategories": "Todos"
+  },
+  "pricing": {
+    "title": "Preços simples",
+    "subtitle": "Comece de graça, faça upgrade quando precisar",
+    "free": {
+      "name": "Grátis",
+      "price": "R$0",
+      "period": "para sempre",
+      "features": [
+        "3 resumos em texto por mês",
+        "1 resumo em áudio por mês",
+        "Navegue pela biblioteca de threads",
+        "Ouça resumos em cache"
+      ]
+    },
+    "full": {
+      "name": "Full",
+      "price": "R$49,99",
+      "period": "por mês",
+      "features": [
+        "Resumos em texto ilimitados",
+        "20 resumos em áudio por mês",
+        "Navegue pela biblioteca de threads",
+        "Ouça resumos em cache"
+      ]
+    },
+    "annual": "R$449,99/ano (economize 25%)",
+    "subscribe": "Assinar",
+    "currentPlan": "Plano atual"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "usage": "Uso",
+    "threadsUsed": "{{used}} de {{total}} resumos em texto usados",
+    "audioUsed": "{{used}} de {{total}} resumos em áudio usados",
+    "unlimited": "Ilimitado",
+    "recentSummaries": "Resumos Recentes",
+    "empty": "Nenhum resumo ainda. Comece resumindo uma thread!",
+    "summarize": "Resumir uma Thread"
+  },
+  "settings": {
+    "title": "Configurações",
+    "profile": "Perfil",
+    "subscription": "Assinatura",
+    "manageSubscription": "Gerenciar Assinatura",
+    "signOut": "Sair",
+    "language": "Idioma"
+  },
+  "language": {
+    "title": "Idioma",
+    "en": "English",
+    "pt": "Português"
+  },
+  "common": {
+    "loading": "Carregando...",
+    "error": "Algo deu errado",
+    "retry": "Tentar novamente",
+    "back": "Voltar"
+  }
+}

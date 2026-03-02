@@ -8,7 +8,7 @@ async function bootstrap() {
 
   const port = process.env.API_PORT || 3001;
   await app.listen(port);
-  console.log(`X Storyteller API running on port ${port}`);
+  console.log(`X Summarizer API running on port ${port}`);
 }
 
 bootstrap();

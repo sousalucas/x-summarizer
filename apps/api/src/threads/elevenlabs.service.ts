@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
-import { ELEVENLABS_MODEL } from "@x-storyteller/shared";
+import { ELEVENLABS_MODEL } from "@x-summarizer/shared";
 
 @Injectable()
 export class ElevenLabsService {

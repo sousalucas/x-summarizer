@@ -2,8 +2,19 @@ node_modules/
 dist/
 .env
 .env.local
+.env*.local
 cache/
 *.tsbuildinfo
 .expo/
 ios/
 android/
+
+# Supabase CLI temp files (contain project ref and DB connection strings)
+.temp/
+
+# OS
+.DS_Store
+
+ROADMAP*.md
+supabase/
+supabase/migrations

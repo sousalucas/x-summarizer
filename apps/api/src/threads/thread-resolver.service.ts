@@ -1,17 +1,19 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Inject, Injectable, Logger } from "@nestjs/common";
 import { nanoid } from "nanoid";
 import type {
   ResolvedThread,
   ThreadStatus,
   ResolveThreadResponse,
   ThreadStatusResponse,
-} from "@x-storyteller/shared";
-import { XApiService } from "./x-api.service";
+} from "@x-summarizer/shared";
+import { THREAD_FETCHER, type ThreadFetcher } from "./thread-fetcher.service";
 import { VoiceAssignerService } from "./voice-assigner.service";
 import { AudioGeneratorService } from "./audio-generator.service";
+import { UserService } from "../user/user.service";
 
 interface ThreadJob {
   threadId: string;
+  userId: string;
   status: ThreadStatus;
   progress: number;
   thread?: ResolvedThread;
@@ -24,23 +26,32 @@ export class ThreadResolverService {
   private readonly jobs = new Map<string, ThreadJob>();
 
   constructor(
-    private readonly xApi: XApiService,
+    @Inject(THREAD_FETCHER) private readonly threadFetcher: ThreadFetcher,
     private readonly voiceAssigner: VoiceAssignerService,
     private readonly audioGenerator: AudioGeneratorService,
+    private readonly userService: UserService,
   ) {}
 
-  async startResolving(url: string): Promise<ResolveThreadResponse> {
+  async startResolving(
+    url: string,
+    userId: string,
+    maxTweets: number,
+  ): Promise<ResolveThreadResponse> {
     const threadId = nanoid(12);
 
     const job: ThreadJob = {
       threadId,
+      userId,
       status: "resolving",
       progress: 0,
     };
     this.jobs.set(threadId, job);
 
-    this.resolveInBackground(threadId, url).catch((err) => {
-      this.logger.error(`Thread resolution failed: ${err.message}`, err.stack);
+    this.resolveInBackground(threadId, url, userId, maxTweets).catch((err) => {
+      this.logger.error(
+        `Thread resolution failed: ${err.message}`,
+        err.stack,
+      );
       const j = this.jobs.get(threadId);
       if (j) {
         j.status = "error";
@@ -67,6 +78,8 @@ export class ThreadResolverService {
   private async resolveInBackground(
     threadId: string,
     url: string,
+    userId: string,
+    maxTweets: number,
   ): Promise<void> {
     const job = this.jobs.get(threadId)!;
 
@@ -74,7 +87,10 @@ export class ThreadResolverService {
     this.logger.log(`Fetching thread from X API: ${url}`);
     job.status = "resolving";
     job.progress = 10;
-    const rawThread = await this.xApi.fetchThread(url);
+    const rawThread = await this.threadFetcher.fetchThread(url);
+
+    // Apply per-tier tweet limit
+    const tweets = rawThread.tweets.slice(0, maxTweets);
 
     // Step 2: Assign voices
     this.logger.log(
@@ -84,13 +100,11 @@ export class ThreadResolverService {
     const usersWithVoices = this.voiceAssigner.assignVoices(rawThread.users);
 
     // Step 3: Generate audio
-    this.logger.log(
-      `Generating audio for ${rawThread.tweets.length} tweets`,
-    );
+    this.logger.log(`Generating audio for ${tweets.length} tweets`);
     job.status = "generating_audio";
     const audioSegments = await this.audioGenerator.generateForThread(
       threadId,
-      rawThread.tweets,
+      tweets,
       usersWithVoices,
       (audioProgress) => {
         job.progress = 20 + Math.round(audioProgress * 0.8);
@@ -103,7 +117,7 @@ export class ThreadResolverService {
       0,
     );
 
-    const firstTweet = rawThread.tweets[0];
+    const firstTweet = tweets[0];
     const title =
       firstTweet.text.length > 80
         ? firstTweet.text.slice(0, 80) + "..."
@@ -114,7 +128,7 @@ export class ThreadResolverService {
       originalUrl: url,
       title,
       users: usersWithVoices,
-      tweets: rawThread.tweets,
+      tweets,
       audioSegments,
       totalDurationMs,
       resolvedAt: new Date().toISOString(),
@@ -122,6 +136,16 @@ export class ThreadResolverService {
 
     job.status = "ready";
     job.progress = 100;
-    this.logger.log(`Thread ${threadId} ready (${audioSegments.length} segments)`);
+    this.logger.log(
+      `Thread ${threadId} ready (${audioSegments.length} segments)`,
+    );
+
+    // Record usage after successful generation
+    await this.userService.recordThreadGeneration(
+      userId,
+      threadId,
+      url,
+      tweets.length,
+    );
   }
 }

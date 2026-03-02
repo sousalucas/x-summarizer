@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import { VOICE_POOL, simpleHash } from "@x-storyteller/shared";
-import type { ThreadUser } from "@x-storyteller/shared";
+import { VOICE_POOL, simpleHash } from "@x-summarizer/shared";
+import type { ThreadUser } from "@x-summarizer/shared";
 
 @Injectable()
 export class VoiceAssignerService {

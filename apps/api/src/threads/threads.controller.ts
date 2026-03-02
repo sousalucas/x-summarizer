@@ -8,32 +8,50 @@ import {
   HttpStatus,
   BadRequestException,
   NotFoundException,
+  UseGuards,
 } from "@nestjs/common";
 import type { Response } from "express";
-import { isValidThreadUrl } from "@x-storyteller/shared";
+import { isValidThreadUrl, MAX_THREAD_TWEETS } from "@x-summarizer/shared";
 import type {
   ResolveThreadResponse,
   ThreadStatusResponse,
-} from "@x-storyteller/shared";
+  SummaryFormat,
+  SummarizeThreadResponse,
+  SummaryStatusResponse,
+  LibraryResponse,
+} from "@x-summarizer/shared";
+import { AuthGuard } from "../auth/auth.guard";
+import { CurrentUser } from "../auth/user.decorator";
 import { ThreadResolverService } from "./thread-resolver.service";
 import { AudioCacheService } from "./audio-cache.service";
+import { SummaryService } from "./summary.service";
 
 @Controller("threads")
+@UseGuards(AuthGuard)
 export class ThreadsController {
   constructor(
     private readonly threadResolver: ThreadResolverService,
     private readonly audioCache: AudioCacheService,
+    private readonly summaryService: SummaryService,
   ) {}
 
   @Post("resolve")
   async resolve(
     @Body() body: { url: string },
+    @CurrentUser() user: { id: string },
   ): Promise<ResolveThreadResponse> {
     if (!body.url || !isValidThreadUrl(body.url)) {
       throw new BadRequestException("Invalid X/Twitter thread URL");
     }
 
-    return this.threadResolver.startResolving(body.url);
+    return this.threadResolver.startResolving(body.url, user.id, MAX_THREAD_TWEETS);
+  }
+
+  @Get("summaries")
+  async listSummaries(
+    @CurrentUser() user: { id: string },
+  ): Promise<LibraryResponse> {
+    return this.summaryService.listByUser(user.id);
   }
 
   @Get(":threadId")
@@ -77,4 +95,36 @@ export class ThreadsController {
     });
     res.status(HttpStatus.OK).send(audioBuffer);
   }
+
+  @Post("summarize")
+  async summarize(
+    @Body() body: { url: string; format?: SummaryFormat; language?: string },
+    @CurrentUser() user: { id: string },
+  ): Promise<SummarizeThreadResponse> {
+    if (!body.url || !isValidThreadUrl(body.url)) {
+      throw new BadRequestException("Invalid X/Twitter thread URL");
+    }
+
+    const format: SummaryFormat = body.format || "text";
+    const language = body.language || "en";
+
+    return this.summaryService.startSummarizing(
+      body.url,
+      format,
+      user.id,
+      language,
+    );
+  }
+
+  @Get("summary/:jobId")
+  getSummaryStatus(
+    @Param("jobId") jobId: string,
+  ): SummaryStatusResponse {
+    const result = this.summaryService.getStatus(jobId);
+    if (!result) {
+      throw new NotFoundException("Summary job not found");
+    }
+    return result;
+  }
+
 }
